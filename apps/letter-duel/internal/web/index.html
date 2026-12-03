@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Letter Duel</title>
+  <style>
+    :root {
+      --paper: #efe4d2;
+      --ink: #1d1915;
+      --tile: #fffaf2;
+      --clay: #c44924;
+      --clay-deep: #8d3016;
+      --pine: #1d5c4a;
+      --moss: #e5f0ea;
+      --line: rgba(29, 25, 21, 0.14);
+      --shadow: 0 4px 0 #1d1915;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 0% -10%, #f7f0e3, transparent 60%),
+        radial-gradient(700px 380px at 100% 0%, #f3d7c8, transparent 55%),
+        var(--paper);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      letter-spacing: 0.01em;
+    }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--clay); outline-offset: 2px; }
+    main { max-width: 880px; margin: 0 auto; padding: 28px 18px 64px; }
+    h1, h2, p { margin: 0; }
+    .brand {
+      font-family: Georgia, "Iowan Old Style", serif;
+      font-size: 36px;
+      line-height: 1.05;
+      font-weight: 700;
+    }
+    button.sound {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: rgba(255, 250, 242, 0.92);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .lede { margin-top: 10px; max-width: 38em; font-size: 18px; line-height: 1.45; }
+    .rules { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+    .rules li {
+      background: rgba(255, 250, 242, 0.7);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 14px;
+    }
+    form.card, .panel {
+      background: rgba(255, 250, 242, 0.78);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .home-grid { display: grid; gap: 14px; margin-top: 22px; }
+    @media (min-width: 720px) {
+      .home-grid { grid-template-columns: 1.2fr 0.8fr; }
+    }
+    label { display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: white;
+      padding: 12px 14px;
+      font-size: 16px;
+    }
+    input.bad { border-color: var(--clay); background: #fff1ec; }
+    .row { display: flex; gap: 8px; }
+    .row input { flex: 1; }
+    button.primary, button.ghost, button.copy {
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      padding: 12px 14px;
+      font-weight: 700;
+    }
+    button.primary { background: var(--ink); color: #fffaf2; }
+    button.primary:disabled { opacity: 0.5; cursor: default; }
+    button.ghost, button.copy { background: transparent; }
+    button.copy { padding: 8px 10px; }
+    .error { min-height: 1.2em; color: var(--clay-deep); font-weight: 700; margin: 8px 0 0; }
+    .hint { color: #5c534b; font-size: 14px; margin-top: 8px; }
+    header.top {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .code {
+      font-family: Georgia, "Iowan Old Style", serif;
+      font-size: 28px;
+      letter-spacing: 0.18em;
+      font-weight: 700;
+    }
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-family: Georgia, "Iowan Old Style", serif;
+      font-size: 42px;
+      line-height: 1;
+      min-width: 4ch;
+      text-align: right;
+    }
+    .bar {
+      height: 8px; border-radius: 99px; background: rgba(29, 25, 21, 0.1); margin: 12px 0;
+      overflow: hidden;
+    }
+    .bar > span { display: block; height: 100%; width: 100%; background: var(--pine); }
+    #statusline { font-size: 18px; margin: 8px 0 14px; }
+    .stage { text-align: center; padding: 22px 8px 8px; }
+    .stage .code { font-size: 64px; letter-spacing: 0.22em; }
+    .tiles { display: flex; justify-content: center; gap: 10px; margin: 8px 0 16px; flex-wrap: wrap; }
+    .tile {
+      width: 68px; height: 78px;
+      display: grid; place-items: center;
+      background: var(--tile);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      font-family: Georgia, "Iowan Old Style", serif;
+      font-size: 36px;
+      font-weight: 700;
+    }
+    .tile.used { background: #f6c7b4; }
+    #wordform { display: flex; gap: 8px; max-width: 460px; margin: 0 auto; }
+    #wordform input { text-transform: lowercase; letter-spacing: 0.12em; font-size: 20px; text-align: center; }
+    .toolbar { display: flex; justify-content: center; gap: 8px; margin-bottom: 8px; }
+    .columns { display: grid; gap: 12px; margin-top: 18px; }
+    @media (min-width: 720px) { .columns { grid-template-columns: 1fr 1fr; } }
+    .panel h2 { font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .score {
+      font-family: Georgia, "Iowan Old Style", serif;
+      font-size: 48px; line-height: 1; margin: 6px 0;
+    }
+    .you .score { color: var(--clay-deep); }
+    .them { background: var(--moss); }
+    .them .score { color: var(--pine); }
+    ul.words { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    ul.words li {
+      display: flex; gap: 8px; align-items: baseline;
+      background: white; border-radius: 999px; padding: 4px 10px;
+      border: 1px solid var(--line);
+    }
+    ul.words span:first-child { font-family: Georgia, "Iowan Old Style", serif; font-size: 18px; }
+    ul.words span:last-child { font-variant-numeric: tabular-nums; font-size: 13px; color: #5c534b; }
+    .legend { margin-top: 16px; color: #5c534b; font-size: 14px; text-align: center; }
+    #flash {
+      min-height: 1.2em; text-align: right; color: var(--pine); font-weight: 800;
+    }
+    .shake { animation: shake 0.28s linear; }
+    @keyframes shake {
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+    @media (max-width: 560px) {
+      .tile { width: 48px; height: 58px; font-size: 26px; box-shadow: 0 3px 0 #1d1915; }
+      .stage .code { font-size: 42px; }
+      .brand { font-size: 28px; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <button class="sound" id="sound" type="button" aria-pressed="false">Sound off</button>
+  <main>
+    <section id="home">
+      <h1 class="brand">Letter Duel</h1>
+      <p class="lede">Six letters, shared. Ninety seconds. Make every 3 to 6 letter word you can. The first player to enter a word keeps it. You can see the other score move, but not their list, until the clock stops.</p>
+      <ul class="rules">
+        <li>3 letters · 100</li>
+        <li>4 letters · 400</li>
+        <li>5 letters · 800</li>
+        <li>6 letters · 1600</li>
+      </ul>
+      <div class="home-grid">
+        <form class="card" id="create-form">
+          <label for="name">Your name</label>
+          <input id="name" type="text" maxlength="16" autocomplete="nickname" placeholder="Ada">
+          <div class="row" style="margin-top: 12px">
+            <button class="primary" id="create" type="submit">New game</button>
+          </div>
+          <p class="hint">You get a 4-character code. Send that, not the address bar. Your seat lives in this tab.</p>
+          <p class="error" id="homeerror" role="alert"></p>
+        </form>
+        <form class="card" id="join-form">
+          <label for="joincode">Game code</label>
+          <input id="joincode" type="text" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="M4NP">
+          <div class="row" style="margin-top: 12px">
+            <button class="ghost" id="join" type="submit">Join</button>
+          </div>
+          <p class="hint">Same computer? Join from a private window so you each keep your own seat.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="table" hidden>
+      <header class="top">
+        <div>
+          <div class="brand">Letter Duel</div>
+          <div class="code" id="code"></div>
+        </div>
+        <div>
+          <div id="flash" aria-live="polite"></div>
+          <div class="timer" id="timer" aria-live="polite">—</div>
+        </div>
+      </header>
+      <div class="bar" id="barwrap"><span id="bar"></span></div>
+      <p id="statusline"></p>
+
+      <div class="stage" id="stage">
+        <div class="code" id="bigcode"></div>
+        <div class="toolbar">
+          <button class="copy" id="copycode" type="button">Copy code</button>
+          <button class="copy" id="copylink" type="button">Copy invite link</button>
+        </div>
+      </div>
+
+      <div id="board">
+        <div class="toolbar">
+          <button class="ghost" id="mix" type="button">Mix letters</button>
+        </div>
+        <div class="tiles" id="tiles" aria-hidden="true"></div>
+        <form id="wordform">
+          <label class="sr" for="word" style="position:absolute;left:-999px">Word</label>
+          <input id="word" type="text" maxlength="6" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="word">
+          <button class="primary" id="enter" type="submit">Enter</button>
+        </form>
+        <p class="error" id="formerror" role="alert"></p>
+      </div>
+
+      <div class="columns">
+        <section class="panel you">
+          <h2 id="yourname">You</h2>
+          <div class="score" id="yourscore">0</div>
+          <p id="yournote"></p>
+          <ul class="words" id="yourwords"></ul>
+        </section>
+        <section class="panel them">
+          <h2 id="theirname">Opponent</h2>
+          <div class="score" id="theirscore">—</div>
+          <p id="theirnote"></p>
+          <ul class="words" id="theirwords"></ul>
+        </section>
+      </div>
+
+      <section class="panel" id="results" hidden style="margin-top: 12px">
+        <h2 id="winner"></h2>
+        <p id="missednote" style="margin-top: 8px"></p>
+        <ul class="words" id="missed"></ul>
+      </section>
+      <p class="legend">Each letter can be used only as often as it appears. A word scores for the first player who enters it.</p>
+    </section>
+    <noscript><p>Letter Duel needs JavaScript to keep score between the two players.</p></noscript>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let state = null;
+    let offset = 0;
+    let pollTimer = null;
+    let letterKey = "";
+    let armedFocus = false;
+    let lastOppScore = null;
+    let endCheck = 0;
+
+    const music = { ctx: null, master: null, timer: null, step: 0, beep: null, phase: "" };
+    const TUNE = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 880, 783.99, 659.25, 523.25, 587.33, 659.25, 698.46, 880, 783.99, 659.25];
+
+    function audioWanted() {
+      return localStorage.getItem("letter-duel-sound") !== "off";
+    }
+
+    function paintSound() {
+      const on = audioWanted();
+      $("sound").textContent = on ? "Sound on" : "Sound off";
+      $("sound").setAttribute("aria-pressed", on ? "true" : "false");
+    }
+
+    function audio() {
+      if (!music.ctx) {
+        const ctx = new AudioContext();
+        const master = ctx.createGain();
+        master.gain.value = 0.2;
+        master.connect(ctx.destination);
+        music.ctx = ctx;
+        music.master = master;
+      }
+      if (music.ctx.state === "suspended") music.ctx.resume();
+      return music.ctx;
+    }
+
+    function note(freq, when, length, type, level) {
+      const ctx = audio();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, when);
+      gain.gain.setValueAtTime(0.0001, when);
+      gain.gain.exponentialRampToValueAtTime(level, when + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, when + length);
+      osc.connect(gain);
+      gain.connect(music.master);
+      osc.start(when);
+      osc.stop(when + length + 0.02);
+    }
+
+    function stopMelody() {
+      if (music.timer) clearTimeout(music.timer);
+      music.timer = null;
+    }
+
+    function startMelody() {
+      if (music.timer || !audioWanted()) return;
+      const beat = 320;
+      const play = () => {
+        if (!audioWanted() || !state || state.status !== "playing") {
+          stopMelody();
+          return;
+        }
+        const ctx = audio();
+        note(TUNE[music.step], ctx.currentTime, 0.26, "triangle", 0.18);
+        music.step = (music.step + 1) % TUNE.length;
+        music.timer = setTimeout(play, beat);
+      };
+      play();
+    }
+
+    function countdownBeep(second) {
+      const ctx = audio();
+      note(second <= 1 ? 880 : 523.25, ctx.currentTime, 0.11, "square", 0.07);
+    }
+
+    function syncMusic() {
+      if (!state || !audioWanted()) {
+        music.beep = null;
+        music.phase = state ? state.status : "";
+        stopMelody();
+        return;
+      }
+      if (state.status === "countdown") {
+        stopMelody();
+        const left = Math.ceil(Math.max(0, state.startsAt - (Date.now() + offset)) / 1000);
+        if (left > 0 && left <= 5 && left !== music.beep) {
+          music.beep = left;
+          countdownBeep(left);
+        }
+      } else if (state.status === "playing") {
+        music.beep = null;
+        if (music.phase === "countdown") {
+          const ctx = audio();
+          note(523.25, ctx.currentTime, 0.12, "triangle", 0.16);
+          note(659.25, ctx.currentTime + 0.12, 0.12, "triangle", 0.16);
+          note(783.99, ctx.currentTime + 0.24, 0.18, "triangle", 0.18);
+          music.step = 0;
+          stopMelody();
+          music.timer = setTimeout(() => {
+            music.timer = null;
+            startMelody();
+          }, 480);
+        } else {
+          startMelody();
+        }
+      } else {
+        music.beep = null;
+        stopMelody();
+      }
+      music.phase = state.status;
+    }
+
+    function boot() {
+      paintSound();
+      const saved = localStorage.getItem("letter-duel-name") || localStorage.getItem("six-name") || "";
+      $("name").value = saved;
+      const q = new URLSearchParams(location.search);
+      const code = cleanCode(q.get("code") || "");
+      const seat = new URLSearchParams(location.hash.replace(/^#/, "")).get("seat") || "";
+      if (code && seat) {
+        showTable();
+        poll(code, seat);
+        startPolling();
+      } else if (code) {
+        $("joincode").value = code;
+      }
+      setInterval(tick, 200);
+    }
+
+    function cleanCode(value) {
+      return value.toUpperCase().replace(/[^A-Z2-9]/g, "").slice(0, 4);
+    }
+
+    function seat() {
+      return {
+        code: cleanCode(new URLSearchParams(location.search).get("code") || ""),
+        playerId: new URLSearchParams(location.hash.replace(/^#/, "")).get("seat") || "",
+      };
+    }
+
+    function remember(code, playerId) {
+      const url = new URL(location.href);
+      url.searchParams.set("code", code);
+      url.hash = "seat=" + playerId;
+      history.replaceState(null, "", url);
+    }
+
+    function showTable() {
+      $("home").hidden = true;
+      $("table").hidden = false;
+    }
+
+    async function api(path, opts) {
+      const res = await fetch(path, Object.assign({ headers: { "Content-Type": "application/json" } }, opts));
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "something went wrong");
+      return data;
+    }
+
+    function startPolling() {
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(() => {
+        const s = seat();
+        if (s.code && s.playerId) poll(s.code, s.playerId);
+      }, 1000);
+    }
+
+    function adopt(data) {
+      const prev = state;
+      state = data;
+      offset = data.serverNow - Date.now();
+      render(prev);
+    }
+
+    async function poll(code, playerId) {
+      try {
+        adopt(await api("/api/games/" + code + "?player=" + encodeURIComponent(playerId)));
+      } catch (err) {
+        $("statusline").textContent = err.message;
+      }
+    }
+
+    async function createGame(event) {
+      event.preventDefault();
+      $("homeerror").textContent = "";
+      $("create").disabled = true;
+      const name = $("name").value;
+      localStorage.setItem("letter-duel-name", name.trim());
+      try {
+        const data = await api("/api/games", { method: "POST", body: JSON.stringify({ name }) });
+        remember(data.code, data.playerId);
+        showTable();
+        adopt(data);
+        startPolling();
+      } catch (err) {
+        $("homeerror").textContent = err.message;
+      } finally {
+        $("create").disabled = false;
+      }
+    }
+
+    async function joinGame(event) {
+      event.preventDefault();
+      $("homeerror").textContent = "";
+      const code = cleanCode($("joincode").value);
+      $("joincode").value = code;
+      if (code.length !== 4) {
+        $("homeerror").textContent = "Enter the 4-character code.";
+        return;
+      }
+      const name = $("name").value;
+      localStorage.setItem("letter-duel-name", name.trim());
+      $("join").disabled = true;
+      try {
+        const data = await api("/api/games/" + code + "/join", { method: "POST", body: JSON.stringify({ name }) });
+        remember(data.code, data.playerId);
+        showTable();
+        adopt(data);
+        startPolling();
+      } catch (err) {
+        $("homeerror").textContent = err.message;
+      } finally {
+        $("join").disabled = false;
+      }
+    }
+
+    async function submitWord(event) {
+      event.preventDefault();
+      if (!state || state.status !== "playing") return;
+      const s = seat();
+      const word = $("word").value;
+      $("formerror").textContent = "";
+      $("enter").disabled = true;
+      try {
+        const data = await api("/api/games/" + s.code + "/words", {
+          method: "POST",
+          body: JSON.stringify({ playerId: s.playerId, word }),
+        });
+        $("word").value = "";
+        adopt(data);
+      } catch (err) {
+        $("formerror").textContent = err.message;
+        const form = $("wordform");
+        form.classList.remove("shake");
+        void form.offsetWidth;
+        form.classList.add("shake");
+      } finally {
+        $("enter").disabled = state && state.status !== "playing";
+        paintUsed();
+      }
+    }
+
+    function render(prev) {
+      if (!state) return;
+      $("code").textContent = state.code;
+      $("bigcode").textContent = state.code;
+      $("stage").hidden = state.status !== "waiting";
+      $("board").hidden = state.status === "waiting";
+      $("results").hidden = state.status !== "finished";
+      const open = state.status === "playing";
+      $("word").disabled = !open;
+      $("enter").disabled = !open;
+      if (open && !armedFocus) {
+        armedFocus = true;
+        $("word").focus();
+      }
+      if (state.status === "waiting") armedFocus = false;
+
+      const key = (state.letters || []).join("");
+      if (key !== letterKey) {
+        letterKey = key;
+        buildTiles(state.letters || []);
+      }
+      paintUsed();
+
+      $("yourname").textContent = state.you.name;
+      $("yourscore").textContent = state.you.score;
+      const yours = state.you.words || [];
+      $("yournote").textContent = state.status === "waiting"
+        ? "Waiting for the other player"
+        : yours.length + " of " + state.possible + " words";
+      fillWords($("yourwords"), yours);
+
+      const opp = state.opponent;
+      if (!opp) {
+        $("theirname").textContent = "Opponent";
+        $("theirscore").textContent = "—";
+        $("theirnote").textContent = "Share the code to fill this seat";
+        $("theirwords").replaceChildren();
+        lastOppScore = null;
+      } else {
+        $("theirname").textContent = opp.name;
+        $("theirscore").textContent = opp.score;
+        if (state.status === "finished") {
+          $("theirnote").textContent = opp.wordCount === 1 ? "1 word" : opp.wordCount + " words";
+          fillWords($("theirwords"), opp.words || []);
+        } else {
+          $("theirnote").textContent = opp.wordCount === 0
+            ? "Nothing yet. Their words stay hidden."
+            : opp.wordCount + (opp.wordCount === 1 ? " word, still hidden" : " words, still hidden");
+          $("theirwords").replaceChildren();
+        }
+        if (lastOppScore !== null && opp.score > lastOppScore) {
+          $("flash").textContent = "+" + (opp.score - lastOppScore);
+        }
+        lastOppScore = opp.score;
+      }
+
+      if (state.status === "waiting") {
+        $("statusline").textContent = "Share the code. The letters appear when both of you are here.";
+      } else if (state.status === "countdown") {
+        $("statusline").textContent = "Same six letters. You can type when the clock starts.";
+      } else if (state.status === "playing") {
+        $("statusline").textContent = leadText();
+      } else {
+        $("statusline").textContent = "Time. Both lists are open.";
+      }
+
+      if (state.status === "finished" && opp) {
+        const a = state.you.score;
+        const b = opp.score;
+        $("winner").textContent = a > b ? state.you.name + " wins" : b > a ? opp.name + " wins" : "It's a tie";
+        const missed = state.missed || [];
+        $("missednote").textContent = missed.length ? "Neither of you found" : "Between you, the list is covered.";
+        fillPlain($("missed"), missed);
+      }
+      tick();
+    }
+
+    function leadText() {
+      if (!state.opponent) return "Find every word you can.";
+      const diff = state.you.score - state.opponent.score;
+      if (diff > 0) return "You lead by " + diff + ".";
+      if (diff < 0) return "You trail by " + (-diff) + ".";
+      return "Scores are level.";
+    }
+
+    function buildTiles(letters) {
+      const box = $("tiles");
+      box.replaceChildren();
+      for (const letter of letters) {
+        const tile = document.createElement("div");
+        tile.className = "tile";
+        tile.dataset.letter = letter.toLowerCase();
+        tile.textContent = letter;
+        box.appendChild(tile);
+      }
+    }
+
+    function mixTiles() {
+      const box = $("tiles");
+      const tiles = [...box.children];
+      for (let i = tiles.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+      }
+      for (const tile of tiles) box.appendChild(tile);
+      paintUsed();
+    }
+
+    function paintUsed() {
+      const want = $("word").value.toLowerCase().replace(/[^a-z]/g, "");
+      const tiles = [...$("tiles").children];
+      tiles.forEach((tile) => tile.classList.remove("used"));
+      const used = new Set();
+      let bad = false;
+      for (const ch of want) {
+        const index = tiles.findIndex((tile, i) => !used.has(i) && tile.dataset.letter === ch);
+        if (index < 0) {
+          bad = true;
+          break;
+        }
+        used.add(index);
+        tiles[index].classList.add("used");
+      }
+      $("word").classList.toggle("bad", bad && want.length > 0);
+    }
+
+    function fillWords(list, words) {
+      list.replaceChildren();
+      for (const entry of words) {
+        const li = document.createElement("li");
+        const name = document.createElement("span");
+        name.textContent = entry.word;
+        const pts = document.createElement("span");
+        pts.textContent = entry.points;
+        li.append(name, pts);
+        list.appendChild(li);
+      }
+    }
+
+    function fillPlain(list, words) {
+      list.replaceChildren();
+      for (const word of words) {
+        const li = document.createElement("li");
+        const name = document.createElement("span");
+        name.textContent = word;
+        li.appendChild(name);
+        list.appendChild(li);
+      }
+    }
+
+    function fmt(ms) {
+      const safe = Math.max(0, ms);
+      const total = Math.ceil(safe / 1000);
+      const m = Math.floor(total / 60);
+      const s = total % 60;
+      return m + ":" + String(s).padStart(2, "0");
+    }
+
+    function tick() {
+      if (!state) return;
+      const now = Date.now() + offset;
+      const bar = $("bar");
+      if (state.status === "countdown") {
+        $("timer").textContent = fmt(state.startsAt - now);
+        bar.style.width = "100%";
+      } else if (state.status === "playing") {
+        const left = state.endsAt - now;
+        $("timer").textContent = fmt(left);
+        const pct = state.durationMs > 0 ? Math.max(0, Math.min(100, (left / state.durationMs) * 100)) : 0;
+        bar.style.width = pct + "%";
+        if (left <= 0 && Date.now() - endCheck > 800) {
+          endCheck = Date.now();
+          const s = seat();
+          poll(s.code, s.playerId);
+        }
+      } else if (state.status === "finished") {
+        $("timer").textContent = "0:00";
+        bar.style.width = "0%";
+      } else {
+        $("timer").textContent = "—";
+        bar.style.width = "100%";
+      }
+      syncMusic();
+    }
+
+    async function copyText(text, button) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const old = button.textContent;
+        button.textContent = "Copied";
+        setTimeout(() => { button.textContent = old; }, 1200);
+      } catch (err) {
+        $("formerror").textContent = "Copy failed. The code is " + (state ? state.code : "") + ".";
+      }
+    }
+
+    $("sound").addEventListener("click", () => {
+      localStorage.setItem("letter-duel-sound", audioWanted() ? "off" : "on");
+      paintSound();
+      if (!audioWanted()) stopMelody();
+      else if (state && state.status === "playing") startMelody();
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (event.target.closest("#sound")) return;
+      if (audioWanted()) audio();
+    });
+    $("create-form").addEventListener("submit", createGame);
+    $("join-form").addEventListener("submit", joinGame);
+    $("wordform").addEventListener("submit", submitWord);
+    $("word").addEventListener("input", paintUsed);
+    $("mix").addEventListener("click", mixTiles);
+    $("copycode").addEventListener("click", () => state && copyText(state.code, $("copycode")));
+    $("copylink").addEventListener("click", () => {
+      if (!state) return;
+      const url = new URL(location.href);
+      url.hash = "";
+      url.searchParams.set("code", state.code);
+      copyText(url.toString(), $("copylink"));
+    });
+    $("joincode").addEventListener("input", () => {
+      const next = cleanCode($("joincode").value);
+      if (next !== $("joincode").value) $("joincode").value = next;
+    });
+
+    boot();
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+dist/
+cmd/overlap/dist/
+data/*.db
+data/*.db-*
+*.log
+.env
+.env.*

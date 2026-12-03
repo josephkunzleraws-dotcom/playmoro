@@ -1,0 +1,2273 @@
+[
+  {
+    "id": "car-animal",
+    "a": "A car model",
+    "b": "An animal",
+    "line": "Name a car model that is also an animal.",
+    "spotlight": [
+      "Impala",
+      "Mustang",
+      "Viper",
+      "Barracuda",
+      "Rabbit"
+    ],
+    "answers": [
+      {
+        "text": "Mustang",
+        "tier": "obvious",
+        "aliases": [
+          "ford mustang"
+        ]
+      },
+      {
+        "text": "Beetle",
+        "tier": "obvious",
+        "aliases": [
+          "vw beetle",
+          "volkswagen beetle",
+          "bug"
+        ]
+      },
+      {
+        "text": "Jaguar",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Bronco",
+        "tier": "familiar",
+        "aliases": [
+          "ford bronco"
+        ]
+      },
+      {
+        "text": "Rabbit",
+        "tier": "familiar",
+        "aliases": [
+          "vw rabbit",
+          "volkswagen rabbit"
+        ]
+      },
+      {
+        "text": "Ram",
+        "tier": "familiar",
+        "aliases": [
+          "dodge ram"
+        ]
+      },
+      {
+        "text": "Viper",
+        "tier": "familiar",
+        "aliases": [
+          "dodge viper"
+        ]
+      },
+      {
+        "text": "Impala",
+        "tier": "familiar",
+        "aliases": [
+          "chevy impala",
+          "chevrolet impala"
+        ]
+      },
+      {
+        "text": "Firebird",
+        "tier": "familiar",
+        "aliases": [
+          "pontiac firebird"
+        ]
+      },
+      {
+        "text": "Thunderbird",
+        "tier": "familiar",
+        "aliases": [
+          "t bird",
+          "t-bird",
+          "ford thunderbird"
+        ]
+      },
+      {
+        "text": "Cobra",
+        "tier": "uncommon",
+        "aliases": [
+          "shelby cobra",
+          "ford cobra"
+        ]
+      },
+      {
+        "text": "Falcon",
+        "tier": "uncommon",
+        "aliases": [
+          "ford falcon"
+        ]
+      },
+      {
+        "text": "Colt",
+        "tier": "uncommon",
+        "aliases": [
+          "dodge colt",
+          "mitsubishi colt"
+        ]
+      },
+      {
+        "text": "Cougar",
+        "tier": "uncommon",
+        "aliases": [
+          "mercury cougar"
+        ]
+      },
+      {
+        "text": "Hornet",
+        "tier": "uncommon",
+        "aliases": [
+          "amc hornet"
+        ]
+      },
+      {
+        "text": "Stingray",
+        "tier": "uncommon",
+        "aliases": [
+          "corvette stingray"
+        ]
+      },
+      {
+        "text": "Barracuda",
+        "tier": "uncommon",
+        "aliases": [
+          "cuda",
+          "plymouth barracuda"
+        ]
+      },
+      {
+        "text": "Bobcat",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Marlin",
+        "tier": "deep",
+        "aliases": [
+          "rambler marlin"
+        ]
+      },
+      {
+        "text": "Pinto",
+        "tier": "deep",
+        "aliases": [
+          "ford pinto"
+        ]
+      },
+      {
+        "text": "Lark",
+        "tier": "deep",
+        "aliases": [
+          "studebaker lark"
+        ]
+      },
+      {
+        "text": "Skylark",
+        "tier": "deep",
+        "aliases": [
+          "buick skylark"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "country-name",
+    "a": "A country",
+    "b": "A person's first name",
+    "line": "Name a country that is also a person's first name.",
+    "spotlight": [
+      "Jordan",
+      "Georgia",
+      "Chad",
+      "Kenya",
+      "Ireland"
+    ],
+    "answers": [
+      {
+        "text": "Jordan",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Georgia",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Chad",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Israel",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Kenya",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Jamaica",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Mali",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "India",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Ireland",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "China",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "France",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Chile",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Benin",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "food-color",
+    "a": "A food",
+    "b": "A color",
+    "line": "Name a food that is also a color.",
+    "spotlight": [
+      "Orange",
+      "Olive",
+      "Mustard",
+      "Salmon",
+      "Chartreuse"
+    ],
+    "answers": [
+      {
+        "text": "Orange",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Chocolate",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Olive",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Lemon",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Lime",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Cherry",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Peach",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Mustard",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Cream",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Coffee",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Honey",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Caramel",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Plum",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Salmon",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Eggplant",
+        "tier": "uncommon",
+        "aliases": [
+          "aubergine"
+        ]
+      },
+      {
+        "text": "Burgundy",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Champagne",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Apricot",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Tangerine",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Pistachio",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Tomato",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Pumpkin",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Saffron",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Persimmon",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Chartreuse",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "movie-verb",
+    "a": "A movie title",
+    "b": "A single English verb",
+    "line": "Name a movie title that is a single English verb.",
+    "spotlight": [
+      "Frozen",
+      "Drive",
+      "Buried",
+      "Crawl",
+      "Bound"
+    ],
+    "answers": [
+      {
+        "text": "Frozen",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Saw",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Scream",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Drive",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Crash",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Taken",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Split",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Wanted",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Smile",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Hitch",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Signs",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Tangled",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Witness",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Buried",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Click",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Push",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Fall",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Crawl",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Rush",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Bolt",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Run",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Blow",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Host",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Searching",
+        "tier": "uncommon",
+        "aliases": [
+          "search"
+        ]
+      },
+      {
+        "text": "Prey",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Bound",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "contronym",
+    "a": "An English word",
+    "b": "Two opposite meanings",
+    "line": "Name a word that means two opposite things.",
+    "spotlight": [
+      "Sanction",
+      "Dust",
+      "Cleave",
+      "Overlook",
+      "Ravel"
+    ],
+    "answers": [
+      {
+        "text": "Dust",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Fast",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Left",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Clip",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Sanction",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Overlook",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Screen",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Bolt",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Fine",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Critical",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Cleave",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Bound",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Weather",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Trim",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Seed",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Transparent",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Custom",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Off",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Resign",
+        "tier": "deep",
+        "aliases": [
+          "re-sign",
+          "resign re-sign"
+        ]
+      },
+      {
+        "text": "Table",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Ravel",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "athlete-job",
+    "a": "A pro athlete",
+    "b": "A last name that is a job",
+    "line": "Name a professional athlete whose last name is a profession.",
+    "spotlight": [
+      "Aaron Judge",
+      "Baker Mayfield",
+      "Jimmy Butler",
+      "Tiki Barber",
+      "Lance Painter"
+    ],
+    "answers": [
+      {
+        "text": "Aaron Judge",
+        "tier": "obvious",
+        "aliases": [
+          "judge"
+        ]
+      },
+      {
+        "text": "Baker Mayfield",
+        "tier": "familiar",
+        "aliases": [
+          "baker mayfield"
+        ]
+      },
+      {
+        "text": "Jimmy Butler",
+        "tier": "familiar",
+        "aliases": [
+          "butler"
+        ]
+      },
+      {
+        "text": "Reggie Miller",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Von Miller",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Lawrence Taylor",
+        "tier": "familiar",
+        "aliases": [
+          "lt"
+        ]
+      },
+      {
+        "text": "Arnold Palmer",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Sauce Gardner",
+        "tier": "familiar",
+        "aliases": [
+          "ahmad gardner"
+        ]
+      },
+      {
+        "text": "Dalvin Cook",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Amari Cooper",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Torii Hunter",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Kemba Walker",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Bode Miller",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Jonathan Taylor",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Tiki Barber",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Ronde Barber",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Donald Driver",
+        "tier": "uncommon",
+        "aliases": [
+          "driver"
+        ]
+      },
+      {
+        "text": "Herschel Walker",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "James Cook",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Brandin Cooks",
+        "tier": "uncommon",
+        "aliases": [
+          "brandin cooks"
+        ]
+      },
+      {
+        "text": "Michael Porter Jr",
+        "tier": "uncommon",
+        "aliases": [
+          "michael porter",
+          "mpj"
+        ]
+      },
+      {
+        "text": "Derek Fisher",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Carson Palmer",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Brandon Marshall",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Will Smith",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Sean Taylor",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Joey Porter",
+        "tier": "deep",
+        "aliases": [
+          "joey porter jr",
+          "joey porter sr"
+        ]
+      },
+      {
+        "text": "Kyle Farmer",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "David Justice",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Antoine Walker",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Lance Painter",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Chris Carpenter",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Catfish Hunter",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "animal-verb",
+    "a": "An animal",
+    "b": "A verb",
+    "line": "Name an animal that is also a verb.",
+    "spotlight": [
+      "Duck",
+      "Swallow",
+      "Badger",
+      "Fawn",
+      "Leech"
+    ],
+    "answers": [
+      {
+        "text": "Duck",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Bear",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Ram",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Fish",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Fly",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Bat",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Seal",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Bug",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Swallow",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Horse",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Crane",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Badger",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Hound",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Quail",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Hawk",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Crow",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Hog",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Slug",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Buck",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Dog",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Leech",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Parrot",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Ape",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Rat",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Worm",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Snipe",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Fawn",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Cow",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "city-name",
+    "a": "A city",
+    "b": "A person's first name",
+    "line": "Name a city that is also a person's first name.",
+    "spotlight": [
+      "Charlotte",
+      "Austin",
+      "Florence",
+      "Adelaide",
+      "Geneva"
+    ],
+    "answers": [
+      {
+        "text": "Charlotte",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Austin",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Madison",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Brooklyn",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Chelsea",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Paris",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Sydney",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Jackson",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Sofia",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Orlando",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Dallas",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Florence",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Victoria",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Savannah",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Phoenix",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Aurora",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "London",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Santiago",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Alexandria",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Adelaide",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Helena",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Geneva",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Valencia",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Odessa",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "clothes-verb",
+    "a": "Something you wear",
+    "b": "A verb",
+    "line": "Name something you wear that is also a verb.",
+    "spotlight": [
+      "Dress",
+      "Tie",
+      "Belt",
+      "Cloak",
+      "Hem"
+    ],
+    "answers": [
+      {
+        "text": "Dress",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Tie",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Belt",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Coat",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Boot",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Suit",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Cap",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Hood",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Mask",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Wrap",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Button",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Collar",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Zip",
+        "tier": "uncommon",
+        "aliases": [
+          "zipper"
+        ]
+      },
+      {
+        "text": "Lace",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Strap",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Cuff",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Cloak",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Heel",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Hem",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Pleat",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Vest",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "body-verb",
+    "a": "A body part",
+    "b": "A verb",
+    "line": "Name a body part that is also a verb.",
+    "spotlight": [
+      "Hand",
+      "Elbow",
+      "Thumb",
+      "Scalp",
+      "Chin"
+    ],
+    "answers": [
+      {
+        "text": "Hand",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Head",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Back",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Shoulder",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Elbow",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Knee",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Foot",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Arm",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Face",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Eye",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Nose",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Skin",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Hip",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Finger",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Thumb",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Palm",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Neck",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Lip",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Toe",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Chest",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Gut",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Rib",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Arch",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Scalp",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Jaw",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Chin",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "brand-verb",
+    "a": "A brand",
+    "b": "A verb",
+    "line": "Name a brand that is also a verb.",
+    "spotlight": [
+      "Chase",
+      "Zoom",
+      "Dodge",
+      "Kindle",
+      "Hinge"
+    ],
+    "answers": [
+      {
+        "text": "Target",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Chase",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Zoom",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Dodge",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Snap",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Ring",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Match",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Discover",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Boost",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Kindle",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Hinge",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Slack",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Sprint",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Nest",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Square",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Bolt",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Outlook",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "gem-name",
+    "a": "A gemstone",
+    "b": "A first name",
+    "line": "Name a gemstone that is also a first name.",
+    "spotlight": [
+      "Ruby",
+      "Jade",
+      "Opal",
+      "Jasper",
+      "Beryl"
+    ],
+    "answers": [
+      {
+        "text": "Ruby",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Pearl",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Jade",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Amber",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Crystal",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Diamond",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Opal",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Coral",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Jasper",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Sapphire",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Garnet",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Beryl",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Emerald",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Onyx",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "tree-name",
+    "a": "A tree",
+    "b": "A first name",
+    "line": "Name a tree that is also a first name.",
+    "spotlight": [
+      "Holly",
+      "Willow",
+      "Ash",
+      "Rowan",
+      "Magnolia"
+    ],
+    "answers": [
+      {
+        "text": "Holly",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Willow",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Hazel",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Olive",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Cherry",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Ash",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Cedar",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Aspen",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Peach",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Rowan",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Laurel",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Magnolia",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Alder",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "tool-verb",
+    "a": "A tool",
+    "b": "A verb",
+    "line": "Name a tool that is also a verb.",
+    "spotlight": [
+      "Hammer",
+      "Drill",
+      "Hoe",
+      "Chisel",
+      "Adze"
+    ],
+    "answers": [
+      {
+        "text": "Hammer",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Saw",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Drill",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "File",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Rake",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Brush",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Axe",
+        "tier": "familiar",
+        "aliases": [
+          "ax"
+        ]
+      },
+      {
+        "text": "Level",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Hoe",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Plane",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Clamp",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Chisel",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Wrench",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Adze",
+        "tier": "deep",
+        "aliases": [
+          "adz"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fish-verb",
+    "a": "A fish",
+    "b": "A verb",
+    "line": "Name a fish that is also a verb.",
+    "spotlight": [
+      "Perch",
+      "Flounder",
+      "Skate",
+      "Carp",
+      "Smelt"
+    ],
+    "answers": [
+      {
+        "text": "Perch",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Flounder",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Skate",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Carp",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Char",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Drum",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Sole",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Smelt",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Dab",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "dance-verb",
+    "a": "A dance",
+    "b": "A verb",
+    "line": "Name a dance that is also a verb.",
+    "spotlight": [
+      "Waltz",
+      "Swing",
+      "Hustle",
+      "Jive",
+      "Shimmy"
+    ],
+    "answers": [
+      {
+        "text": "Waltz",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Twist",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Swing",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Tango",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Hustle",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Tap",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Jive",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Bop",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Shimmy",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "weather-verb",
+    "a": "A weather word",
+    "b": "A verb",
+    "line": "Name a weather word that is also a verb.",
+    "spotlight": [
+      "Rain",
+      "Hail",
+      "Shower",
+      "Drizzle",
+      "Mist"
+    ],
+    "answers": [
+      {
+        "text": "Rain",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Snow",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Hail",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Storm",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Shower",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Freeze",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Drizzle",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Gust",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Thunder",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Mist",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "hero-noun",
+    "a": "A superhero",
+    "b": "An ordinary noun",
+    "line": "Name a superhero whose name is an ordinary noun.",
+    "spotlight": [
+      "Flash",
+      "Storm",
+      "Falcon",
+      "Vision",
+      "Thing"
+    ],
+    "answers": [
+      {
+        "text": "Flash",
+        "tier": "obvious",
+        "aliases": [
+          "the flash"
+        ]
+      },
+      {
+        "text": "Storm",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Robin",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Falcon",
+        "tier": "familiar",
+        "aliases": [
+          "the falcon"
+        ]
+      },
+      {
+        "text": "Beast",
+        "tier": "uncommon",
+        "aliases": [
+          "the beast"
+        ]
+      },
+      {
+        "text": "Arrow",
+        "tier": "uncommon",
+        "aliases": [
+          "green arrow"
+        ]
+      },
+      {
+        "text": "Blade",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Vision",
+        "tier": "uncommon",
+        "aliases": [
+          "the vision"
+        ]
+      },
+      {
+        "text": "Daredevil",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Thing",
+        "tier": "deep",
+        "aliases": [
+          "the thing"
+        ]
+      },
+      {
+        "text": "Hawk",
+        "tier": "deep",
+        "aliases": [
+          "hawkman",
+          "hawkgirl"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "herb-name",
+    "a": "An herb or spice",
+    "b": "A first name",
+    "line": "Name an herb or spice that is also a first name.",
+    "spotlight": [
+      "Ginger",
+      "Sage",
+      "Rosemary",
+      "Lavender",
+      "Saffron"
+    ],
+    "answers": [
+      {
+        "text": "Ginger",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Basil",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Sage",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Rosemary",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Poppy",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Angelica",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Lavender",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Bay",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Dill",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Cinnamon",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Saffron",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "dog-role",
+    "a": "A dog breed",
+    "b": "A human role",
+    "line": "Name a dog breed that is also a human role.",
+    "spotlight": [
+      "Boxer",
+      "Shepherd",
+      "Retriever",
+      "Ratter",
+      "Beagle"
+    ],
+    "answers": [
+      {
+        "text": "Boxer",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Shepherd",
+        "tier": "familiar",
+        "aliases": [
+          "german shepherd",
+          "german shepard"
+        ]
+      },
+      {
+        "text": "Pointer",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Retriever",
+        "tier": "familiar",
+        "aliases": [
+          "golden retriever",
+          "labrador retriever"
+        ]
+      },
+      {
+        "text": "Setter",
+        "tier": "uncommon",
+        "aliases": [
+          "irish setter",
+          "english setter"
+        ]
+      },
+      {
+        "text": "Ratter",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Beagle",
+        "tier": "deep",
+        "aliases": []
+      },
+      {
+        "text": "Harrier",
+        "tier": "deep",
+        "aliases": []
+      }
+    ]
+  },
+  {
+    "id": "kitchen-verb",
+    "a": "Something in a kitchen",
+    "b": "A verb",
+    "line": "Name something in a kitchen that is also a verb.",
+    "spotlight": [
+      "Grill",
+      "Whisk",
+      "Spoon",
+      "Ladle",
+      "Peel"
+    ],
+    "answers": [
+      {
+        "text": "Grill",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Whisk",
+        "tier": "obvious",
+        "aliases": []
+      },
+      {
+        "text": "Spoon",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Fork",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Pan",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Dish",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Bowl",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Toast",
+        "tier": "familiar",
+        "aliases": []
+      },
+      {
+        "text": "Microwave",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Ladle",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Roast",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Dice",
+        "tier": "uncommon",
+        "aliases": []
+      },
+      {
+        "text": "Peel",
+        "tier": "deep",
+        "aliases": [
+          "baker's peel",
+          "bakers peel"
+        ]
+      },
+      {
+        "text": "Strain",
+        "tier": "deep",
+        "aliases": [
+          "strainer"
+        ]
+      }
+    ]
+  }
+]
