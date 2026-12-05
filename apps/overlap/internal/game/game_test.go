@@ -23,6 +23,23 @@ func TestDailyIsStable(t *testing.T) {
 	if same {
 		t.Fatal("expected a different set on the next day")
 	}
+	seen := map[string]bool{}
+	start := "2026-12-05"
+	for _, card := range Archive(start) {
+		if seen[card.Date] {
+			t.Fatalf("duplicate date %s", card.Date)
+		}
+		seen[card.Date] = true
+		if len(Daily(card.Date)) != Rounds {
+			t.Fatalf("%s has the wrong number of prompts", card.Date)
+		}
+	}
+	if len(seen) != 30 {
+		t.Fatalf("archive %d", len(seen))
+	}
+	if !Playable(start, "2026-11-06") || Playable(start, "2026-11-05") || Playable(start, "2026-12-06") {
+		t.Fatal("playable window is the last 30 days")
+	}
 }
 
 func TestGrade(t *testing.T) {

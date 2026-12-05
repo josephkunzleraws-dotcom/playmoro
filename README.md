@@ -10,12 +10,14 @@ This repo is the monorepo. The games are moved here as they already run. The sha
 | --- | --- | --- |
 | [apps/overlap](apps/overlap) | Go server and Vite UI, its own SQLite file | `overlap.playmoro.io` |
 | [apps/letter-duel](apps/letter-duel) | Go server and embedded page, its own SQLite file | `letter-duel.playmoro.io` |
+| [apps/shadow](apps/shadow) | Go server and embedded page. A daily block reconstruction | `shadow.playmoro.io` |
 
 Run a game from its own directory. Nothing at the repo root starts them.
 
 ```bash
 cd apps/overlap && npm install && npm run build && go run ./cmd/overlap
 cd apps/letter-duel && go run ./cmd/letterduel
+cd apps/shadow && go run ./cmd/shadow
 ```
 
 ## Layout

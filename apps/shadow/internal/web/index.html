@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shadow</title>
+  <meta name="description" content="Three shadows, one object. Rebuild it.">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SLDBNV4J25"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SLDBNV4J25');
+  </script>
+  <style>
+    :root {
+      --ink: #f3efe6;
+      --muted: rgba(243, 239, 230, 0.68);
+      --bg: #14161c;
+      --line: rgba(243, 239, 230, 0.16);
+      --paper: #e7e1d4;
+      --miss: #e25b45;
+      --ok: #d7c4a3;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, canvas {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    main { max-width: 980px; margin: 0 auto; padding: 28px 18px 64px; }
+    .top { display: block; }
+    .mark { margin: 0; letter-spacing: 0.16em; text-transform: uppercase; font-size: 13px; }
+    h1 { margin: 8px 0 0; font-size: 40px; letter-spacing: -0.03em; }
+    .lede { margin: 8px 0 0; max-width: 36em; color: var(--muted); line-height: 1.45; }
+    .shadows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+    .panel {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .panel h2 { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 650; }
+    .grid { display: grid; gap: 4px; }
+    .grid i {
+      display: block;
+      aspect-ratio: 1;
+      border-radius: 4px;
+      background: transparent;
+    }
+    .grid i.on { background: var(--paper); }
+    .grid i.miss { box-shadow: inset 0 0 0 2px var(--miss); }
+    .stage { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; margin-top: 16px; align-items: start; }
+    canvas {
+      width: 100%;
+      height: auto;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    .layers { display: flex; gap: 8px; margin-bottom: 10px; }
+    .layers button, .actions button {
+      border: 1px solid var(--line);
+      background: transparent;
+      border-radius: 999px;
+      min-height: 44px;
+      padding: 10px 14px;
+    }
+    .layers button.on { background: var(--ink); color: #17191f; border-color: var(--ink); }
+    .board { display: grid; gap: 6px; }
+    .board button {
+      aspect-ratio: 1;
+      min-height: 48px;
+      border-radius: 8px;
+      border: 1px solid rgba(243, 239, 230, 0.28);
+      background: transparent;
+      padding: 0;
+    }
+    .board button:active { transform: scale(0.96); }
+    .board button.placed { background: var(--ok); border-style: solid; border-color: var(--ok); }
+    .board button:disabled { opacity: 0.18; border-style: solid; cursor: default; }
+    #status { min-height: 1.4em; margin: 12px 0; color: var(--muted); }
+    .bar { display: block; }
+    .actions { display: flex; gap: 8px; }
+    .actions button.primary { background: var(--ink); color: #17191f; border-color: var(--ink); }
+    [hidden] { display: none !important; }
+    @media (max-width: 800px) {
+      html, body { height: 100%; overflow: hidden; }
+      body { height: 100dvh; }
+      main {
+        height: 100%;
+        max-width: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px 10px 8px;
+      }
+      .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      h1 { margin: 0; font-size: 22px; }
+      .lede {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .shadows { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; }
+      .panel { padding: 6px; border-radius: 12px; }
+      .panel h2 { margin: 0 0 4px; font-size: 11px; letter-spacing: 0.06em; }
+      .grid { gap: 2px; }
+      .stage {
+        flex: 1;
+        min-height: 0;
+        margin: 0;
+        align-content: start;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        grid-template-areas:
+          "layers layers"
+          "view board"
+          "bar bar";
+        gap: 8px;
+      }
+      .controls { display: contents; }
+      canvas {
+        grid-area: view;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: contain;
+      }
+      .layers { grid-area: layers; margin: 0; }
+      .layers button { flex: 1; min-height: 40px; padding: 6px 0; }
+      .board {
+        grid-area: board;
+        width: 100%;
+        aspect-ratio: 1;
+        align-self: center;
+        gap: 4px;
+        grid-template-rows: repeat(4, minmax(0, 1fr));
+      }
+      .board button { aspect-ratio: auto; min-height: 0; height: 100%; }
+      .bar {
+        grid-area: bar;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      #status { margin: 0; flex: 1; min-height: 0; font-size: 13px; }
+      .actions button { min-height: 40px; padding: 6px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <p class="mark">Shadow</p>
+      <h1 id="title">Today</h1>
+    </header>
+    <p class="lede" id="lede">Place exactly the stated number of blocks. The shadows stay still until that set is complete.</p>
+    <section class="shadows" id="shadows"></section>
+    <section class="stage">
+      <canvas id="view" width="640" height="480" aria-label="Your object"></canvas>
+      <div class="controls">
+        <div class="layers" id="layers"></div>
+        <div class="board" id="board"></div>
+        <div class="bar">
+          <p id="status"></p>
+          <div class="actions">
+            <button id="clear" type="button">Clear</button>
+            <button id="share" class="primary" type="button" hidden>Copy result</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    let puzzle = null;
+    let placed = new Set();
+    let layer = 0;
+    let started = 0;
+    let solved = false;
+    let hits = [];
+
+    const $ = (id) => document.getElementById(id);
+
+    function key(x, y, z) { return x + "," + y + "," + z; }
+    function parse(k) { return k.split(",").map(Number); }
+
+    function cells() {
+      return [...placed].map(parse);
+    }
+
+    function blank(n) {
+      return Array.from({ length: n }, () => Array(n).fill(0));
+    }
+
+    function project(list) {
+      const n = puzzle.size;
+      const front = blank(n), side = blank(n), top = blank(n);
+      for (const [x, y, z] of list) {
+        front[y][x] = 1;
+        side[y][z] = 1;
+        top[z][x] = 1;
+      }
+      return { front, side, top };
+    }
+
+    function same(a, b) {
+      return a.every((row, y) => row.every((v, x) => v === b[y][x]));
+    }
+
+    function missingCount(actual) {
+      let n = 0;
+      for (const [name, target] of [["front", puzzle.front], ["side", puzzle.side], ["top", puzzle.top]]) {
+        target.forEach((row, y) => row.forEach((v, x) => { if (v && !actual[name][y][x]) n++; }));
+      }
+      return n;
+    }
+
+    async function boot() {
+      puzzle = await (await fetch("/api/today")).json();
+      $("title").textContent = puzzle.date;
+      $("lede").textContent = "Use exactly " + puzzle.budget + " blocks. The shadows stay still until that set is complete.";
+      buildLayers();
+      render();
+    }
+
+    function onTap(el, fn) {
+      el.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        el._arm = e.pointerId;
+        if (el.setPointerCapture) el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener("pointerup", (e) => {
+        if (el._arm !== e.pointerId) return;
+        el._arm = null;
+        if (e.cancelable) e.preventDefault();
+        fn(e);
+      });
+    }
+
+    function covers(list) {
+      if (!list.length) return false;
+      const actual = project(list);
+      return missingCount(actual) === 0 && same(actual.front, puzzle.front) && same(actual.side, puzzle.side) && same(actual.top, puzzle.top);
+    }
+
+    function buildLayers() {
+      const wrap = $("layers");
+      wrap.replaceChildren();
+      for (let y = 0; y < puzzle.size; y++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = String(y + 1);
+        b.setAttribute("aria-label", "Layer " + (y + 1));
+        onTap(b, () => { layer = y; render(); });
+        wrap.appendChild(b);
+      }
+    }
+
+    function render() {
+      const list = cells();
+      paintShadows();
+      paintBoard();
+      draw(list);
+      const full = list.length === puzzle.budget;
+      const matched = full && covers(list);
+      if (matched && !solved) solved = true;
+      $("share").hidden = !solved;
+      [...$("layers").children].forEach((b, i) => b.classList.toggle("on", i === layer));
+      const count = list.length + " of " + puzzle.budget + " blocks.";
+      if (solved) {
+        $("status").textContent = "The shadows match. " + count + " " + clock();
+      } else if (full) {
+        $("status").textContent = "Those blocks don't cast these shadows. " + clock();
+      } else if (!started) {
+        $("status").textContent = "Use exactly " + puzzle.budget + " blocks.";
+      } else {
+        $("status").textContent = count + " " + clock();
+      }
+    }
+
+    function paintShadows() {
+      const root = $("shadows");
+      root.replaceChildren();
+      for (const [label, target, flip] of [
+        ["Front", puzzle.front, true],
+        ["Side", puzzle.side, true],
+        ["Top", puzzle.top, false],
+      ]) {
+        const panel = document.createElement("section");
+        panel.className = "panel";
+        const h = document.createElement("h2");
+        h.textContent = label;
+        const grid = document.createElement("div");
+        grid.className = "grid";
+        grid.style.gridTemplateColumns = `repeat(${puzzle.size}, 1fr)`;
+        const order = flip ? [...Array(puzzle.size).keys()].reverse() : [...Array(puzzle.size).keys()];
+        for (const y of order) {
+          for (let x = 0; x < puzzle.size; x++) {
+            const i = document.createElement("i");
+            if (target[y][x]) i.className = "on";
+            grid.appendChild(i);
+          }
+        }
+        panel.append(h, grid);
+        root.appendChild(panel);
+      }
+    }
+
+    function paintBoard() {
+      const board = $("board");
+      board.style.gridTemplateColumns = `repeat(${puzzle.size}, 1fr)`;
+      board.replaceChildren();
+      for (let z = 0; z < puzzle.size; z++) {
+        for (let x = 0; x < puzzle.size; x++) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.disabled = solved;
+          if (placed.has(key(x, layer, z))) b.className = "placed";
+          b.setAttribute("aria-label", `Block ${x + 1}, ${z + 1}`);
+          onTap(b, () => toggle(x, layer, z));
+          board.appendChild(b);
+        }
+      }
+    }
+
+    function toggle(x, y, z) {
+      if (solved) return;
+      if (x < 0 || y < 0 || z < 0 || x >= puzzle.size || y >= puzzle.size || z >= puzzle.size) return;
+      if (!started) started = Date.now();
+      const k = key(x, y, z);
+      if (placed.has(k)) placed.delete(k);
+      else if (placed.size >= puzzle.budget) return;
+      else placed.add(k);
+      render();
+    }
+
+    function clock() {
+      if (!started) return "";
+      const s = secondsPlayed();
+      return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    }
+
+    function secondsPlayed() {
+      if (!started) return 0;
+      if (solved && !$("share").dataset.done) $("share").dataset.done = String(Date.now());
+      const end = solved ? Number($("share").dataset.done || Date.now()) : Date.now();
+      return Math.max(0, Math.floor((end - started) / 1000));
+    }
+
+    function paceOf(seconds) {
+      if (seconds < 30) return ["Speed of light", "⚡️"];
+      if (seconds < 60) return ["Speed of sound", "🔊"];
+      if (seconds < 120) return ["Cheetah", "🐆"];
+      if (seconds < 240) return ["Bicycle", "🚲"];
+      return ["Turtle", "🐢"];
+    }
+
+    function resultText() {
+      const [name, emoji] = paceOf(secondsPlayed());
+      return `Shadow ${puzzle.date} ${emoji}\n${clock()}\n\n${emoji} ${name}`;
+    }
+
+    function scene() {
+      const canvas = $("view");
+      const w = canvas.width;
+      const tw = 46, th = 26, rise = 36;
+      const ox = w / 2, oy = 150;
+      const pt = (x, y, z) => [ox + (x - z) * tw, oy + (x + z) * th - y * rise];
+      return { pt };
+    }
+
+    function draw(list) {
+      const canvas = $("view");
+      const ctx = canvas.getContext("2d");
+      const { pt } = scene();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hits = [];
+      const have = new Set(list.map(([x, y, z]) => key(x, y, z)));
+      for (let z = 0; z < puzzle.size; z++) {
+        for (let x = 0; x < puzzle.size; x++) {
+          if (have.has(key(x, layer, z))) continue;
+          const A = pt(x, layer + 1, z), B = pt(x + 1, layer + 1, z), C = pt(x + 1, layer + 1, z + 1), D = pt(x, layer + 1, z + 1);
+          face(ctx, [A, B, C, D], "rgba(243, 239, 230, 0.08)");
+          hits.push({ pts: [A, B, C, D], x, y: layer, z });
+        }
+      }
+      const cubes = list.slice().sort((a, b) => (a[1] + a[0] + a[2]) - (b[1] + b[0] + b[2]));
+      for (const [x, y, z] of cubes) {
+        const b = pt(x + 1, y, z), c = pt(x + 1, y, z + 1), d = pt(x, y, z + 1);
+        const A = pt(x, y + 1, z), B = pt(x + 1, y + 1, z), C = pt(x + 1, y + 1, z + 1), D = pt(x, y + 1, z + 1);
+        const right = [d, c, C, D];
+        const left = [b, c, C, B];
+        const top = [A, B, C, D];
+        face(ctx, right, "#b7aea0");
+        face(ctx, left, "#d5ccbe");
+        face(ctx, top, "#f4efe4");
+        hits.push({ pts: right, x, y, z });
+        hits.push({ pts: left, x, y, z });
+        hits.push({ pts: top, x, y, z });
+      }
+    }
+
+    function canvasPoint(e) {
+      const canvas = $("view");
+      const rect = canvas.getBoundingClientRect();
+      return [
+        (e.clientX - rect.left) * (canvas.width / rect.width),
+        (e.clientY - rect.top) * (canvas.height / rect.height),
+      ];
+    }
+
+    function inside(x, y, pts) {
+      let hit = false;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const [xi, yi] = pts[i], [xj, yj] = pts[j];
+        if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
+      }
+      return hit;
+    }
+
+    function face(ctx, pts, color) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (const p of pts.slice(1)) ctx.lineTo(p[0], p[1]);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.strokeStyle = "#2a2622";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    onTap($("view"), (e) => {
+      const [x, y] = canvasPoint(e);
+      for (let i = hits.length - 1; i >= 0; i--) {
+        if (inside(x, y, hits[i].pts)) {
+          toggle(hits[i].x, hits[i].y, hits[i].z);
+          return;
+        }
+      }
+    });
+
+    onTap($("clear"), () => {
+      if (solved) return;
+      placed = new Set();
+      started = 0;
+      render();
+    });
+
+    $("share").addEventListener("click", async () => {
+      const text = resultText();
+      try {
+        await navigator.clipboard.writeText(text);
+        $("share").textContent = "Copied";
+      } catch (err) {
+        $("status").textContent = text;
+      }
+    });
+
+    boot();
+  </script>
+</body>
+</html>

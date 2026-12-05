@@ -1,0 +1,362 @@
+[
+  {
+    "title": "Animals in the driveway",
+    "ids": [
+      "car-animal",
+      "city-name",
+      "tree-name",
+      "metal-name",
+      "candy-name",
+      "band-animal",
+      "body-instrument"
+    ]
+  },
+  {
+    "title": "Names on the map",
+    "ids": [
+      "country-name",
+      "fish-verb",
+      "flower-name",
+      "drink-city",
+      "dog-job",
+      "kitchen-verb",
+      "month-name"
+    ]
+  },
+  {
+    "title": "The pantry palette",
+    "ids": [
+      "food-color",
+      "cheese-place",
+      "river-name",
+      "clothes-verb",
+      "coin-animal",
+      "food-shape",
+      "card-verb"
+    ]
+  },
+  {
+    "title": "Cities you could meet",
+    "ids": [
+      "city-name",
+      "band-animal",
+      "body-instrument",
+      "dance-city",
+      "sport-verb",
+      "color-mood",
+      "animal-verb"
+    ]
+  },
+  {
+    "title": "Birds in motion",
+    "ids": [
+      "bird-verb",
+      "month-name",
+      "fabric-verb",
+      "boat-verb",
+      "music-verb",
+      "room-verb",
+      "body-verb"
+    ]
+  },
+  {
+    "title": "Fish that do something",
+    "ids": [
+      "fish-verb",
+      "card-verb",
+      "game-verb",
+      "hat-verb",
+      "planet-god",
+      "weather-verb",
+      "book-animal"
+    ]
+  },
+  {
+    "title": "Trees with first names",
+    "ids": [
+      "tree-name",
+      "animal-verb",
+      "fruit-brand",
+      "tool-verb",
+      "film-job",
+      "car-animal",
+      "city-name"
+    ]
+  },
+  {
+    "title": "Stones and people",
+    "ids": [
+      "gem-name",
+      "body-verb",
+      "store-word",
+      "spice-name",
+      "food-color",
+      "fish-verb",
+      "flower-name"
+    ]
+  },
+  {
+    "title": "Flowers you could meet",
+    "ids": [
+      "flower-name",
+      "book-animal",
+      "country-name",
+      "bird-verb",
+      "gem-name",
+      "cheese-place",
+      "river-name"
+    ]
+  },
+  {
+    "title": "Metals with names",
+    "ids": [
+      "metal-name",
+      "city-name",
+      "tree-name",
+      "candy-name",
+      "band-animal",
+      "body-instrument",
+      "dance-city"
+    ]
+  },
+  {
+    "title": "Cheese geography",
+    "ids": [
+      "cheese-place",
+      "flower-name",
+      "drink-city",
+      "dog-job",
+      "kitchen-verb",
+      "month-name",
+      "fabric-verb"
+    ]
+  },
+  {
+    "title": "Drinks with a passport",
+    "ids": [
+      "drink-city",
+      "river-name",
+      "clothes-verb",
+      "coin-animal",
+      "food-shape",
+      "card-verb",
+      "game-verb"
+    ]
+  },
+  {
+    "title": "Candy with a name",
+    "ids": [
+      "candy-name",
+      "body-instrument",
+      "dance-city",
+      "sport-verb",
+      "color-mood",
+      "animal-verb",
+      "fruit-brand"
+    ]
+  },
+  {
+    "title": "Rivers called someone",
+    "ids": [
+      "river-name",
+      "fabric-verb",
+      "boat-verb",
+      "music-verb",
+      "room-verb",
+      "body-verb",
+      "store-word"
+    ]
+  },
+  {
+    "title": "Dogs with a job",
+    "ids": [
+      "dog-job",
+      "game-verb",
+      "hat-verb",
+      "planet-god",
+      "weather-verb",
+      "book-animal",
+      "country-name"
+    ]
+  },
+  {
+    "title": "Bands in the zoo",
+    "ids": [
+      "band-animal",
+      "fruit-brand",
+      "tool-verb",
+      "film-job",
+      "car-animal",
+      "city-name",
+      "tree-name"
+    ]
+  },
+  {
+    "title": "Clothes that act",
+    "ids": [
+      "clothes-verb",
+      "store-word",
+      "spice-name",
+      "food-color",
+      "fish-verb",
+      "flower-name",
+      "drink-city"
+    ]
+  },
+  {
+    "title": "The loud kitchen",
+    "ids": [
+      "kitchen-verb",
+      "country-name",
+      "bird-verb",
+      "gem-name",
+      "cheese-place",
+      "river-name",
+      "clothes-verb"
+    ]
+  },
+  {
+    "title": "The body orchestra",
+    "ids": [
+      "body-instrument",
+      "tree-name",
+      "metal-name",
+      "candy-name",
+      "band-animal",
+      "dance-city",
+      "sport-verb"
+    ]
+  },
+  {
+    "title": "Pocket-change menagerie",
+    "ids": [
+      "coin-animal",
+      "drink-city",
+      "dog-job",
+      "kitchen-verb",
+      "month-name",
+      "fabric-verb",
+      "boat-verb"
+    ]
+  },
+  {
+    "title": "Months you know",
+    "ids": [
+      "month-name",
+      "clothes-verb",
+      "coin-animal",
+      "food-shape",
+      "card-verb",
+      "game-verb",
+      "hat-verb"
+    ]
+  },
+  {
+    "title": "Dances with a hometown",
+    "ids": [
+      "dance-city",
+      "sport-verb",
+      "color-mood",
+      "animal-verb",
+      "fruit-brand",
+      "tool-verb",
+      "film-job"
+    ]
+  },
+  {
+    "title": "Food with a shape",
+    "ids": [
+      "food-shape",
+      "boat-verb",
+      "music-verb",
+      "room-verb",
+      "body-verb",
+      "store-word",
+      "spice-name"
+    ]
+  },
+  {
+    "title": "Cloth in motion",
+    "ids": [
+      "fabric-verb",
+      "hat-verb",
+      "planet-god",
+      "weather-verb",
+      "book-animal",
+      "country-name",
+      "bird-verb"
+    ]
+  },
+  {
+    "title": "Sports you can say",
+    "ids": [
+      "sport-verb",
+      "tool-verb",
+      "film-job",
+      "car-animal",
+      "city-name",
+      "tree-name",
+      "metal-name"
+    ]
+  },
+  {
+    "title": "The card table",
+    "ids": [
+      "card-verb",
+      "spice-name",
+      "food-color",
+      "fish-verb",
+      "flower-name",
+      "drink-city",
+      "dog-job"
+    ]
+  },
+  {
+    "title": "Boats that work",
+    "ids": [
+      "boat-verb",
+      "bird-verb",
+      "gem-name",
+      "cheese-place",
+      "river-name",
+      "clothes-verb",
+      "coin-animal"
+    ]
+  },
+  {
+    "title": "Colors with a mood",
+    "ids": [
+      "color-mood",
+      "metal-name",
+      "candy-name",
+      "band-animal",
+      "body-instrument",
+      "dance-city",
+      "sport-verb"
+    ]
+  },
+  {
+    "title": "Games you can do",
+    "ids": [
+      "game-verb",
+      "dog-job",
+      "kitchen-verb",
+      "month-name",
+      "fabric-verb",
+      "boat-verb",
+      "music-verb"
+    ]
+  },
+  {
+    "title": "The verb zoo",
+    "ids": [
+      "animal-verb",
+      "coin-animal",
+      "food-shape",
+      "card-verb",
+      "game-verb",
+      "hat-verb",
+      "planet-god"
+    ]
+  }
+]

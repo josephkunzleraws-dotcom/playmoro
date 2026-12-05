@@ -215,6 +215,36 @@ a.link, .ghost {
 
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 .error, .error.dark { color: #ffb0b0; }
+.days { margin-top: 36px; text-align: left; }
+.days h2 {
+  font-weight: 650;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  margin: 0 0 10px;
+}
+.days ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.days button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 7.5rem 1fr auto;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.days button strong { font-weight: 650; }
+.days button span, .days button em { color: var(--muted); font-style: normal; }
+.days button:hover { border-color: rgba(126, 236, 245, 0.45); }
+.marks {
+  margin: 4px 0 0;
+  font-size: 30px;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+}
 .today { margin-top: 40px; }
 
 .today h2 {

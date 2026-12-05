@@ -42,18 +42,31 @@ func (s *Server) Handler() http.Handler {
 }
 
 func (s *Server) today(w http.ResponseWriter, r *http.Request) {
-	day := s.day()
+	today := s.day()
+	day := r.URL.Query().Get("day")
+	if day == "" {
+		day = today
+	} else if !game.Playable(today, day) {
+		writeError(w, http.StatusBadRequest, errors.New("that day is not in the last 30"))
+		return
+	}
 	board, err := s.store.Board(day)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"day": day, "board": board})
+	writeJSON(w, http.StatusOK, map[string]any{
+		"day":     day,
+		"today":   today,
+		"board":   board,
+		"archive": game.Archive(today),
+	})
 }
 
 func (s *Server) create(w http.ResponseWriter, r *http.Request) {
 	var body struct {
 		Name string `json:"name"`
+		Day  string `json:"day"`
 	}
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1024)).Decode(&body); err != nil {
 		writeError(w, http.StatusBadRequest, errors.New("send a name"))
@@ -73,6 +86,13 @@ func (s *Server) create(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	day := s.day()
+	if body.Day != "" {
+		if !game.Playable(day, body.Day) {
+			writeError(w, http.StatusBadRequest, errors.New("that day is not in the last 30"))
+			return
+		}
+		day = body.Day
+	}
 	run, err := s.store.Create(code, name, day, game.Daily(day))
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, err)

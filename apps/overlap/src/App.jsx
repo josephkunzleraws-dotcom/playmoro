@@ -34,6 +34,7 @@ export default function App() {
   const [phase, setPhase] = useState("loading");
   const [run, setRun] = useState(null);
   const [day, setDay] = useState("");
+  const [archive, setArchive] = useState([]);
   const [board, setBoard] = useState([]);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
@@ -42,7 +43,8 @@ export default function App() {
 
   async function loadBoard() {
     const today = await api("/api/today");
-    setDay(today.day);
+    setDay(today.today || today.day);
+    setArchive(today.archive || []);
     setBoard(today.board);
     return today;
   }
@@ -88,13 +90,16 @@ export default function App() {
     };
   }, [shared]);
 
-  async function start() {
+  async function start(playDay) {
     setError("");
     setStarting(true);
     try {
       const created = await api("/api/runs", {
         method: "POST",
-        body: JSON.stringify({ name: localStorage.getItem(NAME_KEY) || "" })
+        body: JSON.stringify({
+          name: localStorage.getItem(NAME_KEY) || "",
+          day: typeof playDay === "string" ? playDay : ""
+        })
       });
       sessionStorage.setItem(RUN_KEY, created.code);
       setRun(created);
@@ -193,10 +198,11 @@ export default function App() {
           <h1>Two categories. One answer.</h1>
           <p className="lede">Seven prompts. Thirty seconds. Rarer answers fly farther.</p>
           <HoleLegend />
-          <button className="start" type="button" onClick={start} disabled={starting}>
-            {starting ? "…" : "Play"}
+          <button className="start" type="button" onClick={() => start(day)} disabled={starting}>
+            {starting ? "…" : "Play today"}
           </button>
           {error && <p className="error">{error}</p>}
+          <DayList archive={archive} starting={starting} onPlay={start} />
           <Board day={day} board={board} />
         </section>
       </Frame>
@@ -210,7 +216,7 @@ export default function App() {
     <Frame>
       <header className="bar">
         <p className="mark">Overlap</p>
-        <p className="round">{phase === "results" ? "Score" : `Round ${round + 1} of ${run.prompts.length}`}</p>
+        <p className="round">{phase === "results" ? run.day : `${run.day} · Round ${round + 1} of ${run.prompts.length}`}</p>
         <div className="scores"><span className="live">{run.name} <strong>{run.score}</strong></span></div>
       </header>
 
@@ -238,6 +244,7 @@ export default function App() {
         <section className="stage reveal">
           <p className="kicker">{run.done ? run.day : "In progress"}</p>
           <h1>{run.score}</h1>
+          {run.done && <p className="marks">{run.answers.map(markFor).join("")}</p>}
           {!shared && run.done ? (
             <input
               className="name-line"
@@ -280,6 +287,26 @@ function Frame({ children }) {
       <div className="arcade" aria-hidden="true" />
       <main className="shell">{children}</main>
     </>
+  );
+}
+
+function DayList({ archive, starting, onPlay }) {
+  if (!archive.length) return null;
+  return (
+    <section className="days">
+      <h2>Thirty days</h2>
+      <ul>
+        {archive.map((item) => (
+          <li key={item.date}>
+            <button type="button" onClick={() => onPlay(item.date)} disabled={starting}>
+              <span>{item.date}</span>
+              <strong>{item.title}</strong>
+              {item.today ? <em>Today</em> : null}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -480,7 +507,16 @@ function Alley({ land }) {
   );
 }
 
+function markFor(answer) {
+  if (!answer.recognized) return "💨";
+  if (answer.tier === "deep") return "🐋";
+  if (answer.tier === "uncommon") return "🦑";
+  if (answer.tier === "familiar") return "🐟";
+  return "🫧";
+}
+
 function scoreText(run) {
-  const depths = run.answers.map((answer) => (answer.recognized ? String(answer.points) : "·")).join("  ");
-  return `Overlap ${run.day}\n${run.name} · ${run.score}\n${depths}`;
+  const marks = run.answers.map(markFor);
+  const best = ["🐋", "🦑", "🐟", "🫧"].find((mark) => marks.includes(mark)) || "💨";
+  return `Overlap ${run.day} ${best}\n${run.score}\n\n${marks.join("")}`;
 }

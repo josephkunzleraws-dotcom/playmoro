@@ -3,9 +3,8 @@ package game
 import (
 	_ "embed"
 	"encoding/json"
-	"hash/fnv"
-	"math/rand"
 	"strings"
+	"time"
 	"unicode"
 
 	"golang.org/x/text/unicode/norm"
@@ -58,24 +57,98 @@ type Result struct {
 //go:embed prompts.json
 var promptFile []byte
 
+//go:embed days.json
+var dayFile []byte
+
+type DayPlan struct {
+	Title string   `json:"title"`
+	IDs   []string `json:"ids"`
+}
+
+type DayCard struct {
+	Date  string `json:"date"`
+	Title string `json:"title"`
+	Today bool   `json:"today"`
+}
+
 var catalog []Prompt
+var plans []DayPlan
 
 func init() {
 	if err := json.Unmarshal(promptFile, &catalog); err != nil {
 		panic(err)
 	}
+	if err := json.Unmarshal(dayFile, &plans); err != nil {
+		panic(err)
+	}
+	if len(plans) < 30 {
+		panic("need at least 30 overlap days")
+	}
+	for _, plan := range plans {
+		if len(plan.IDs) != Rounds {
+			panic("day " + plan.Title + " needs 7 prompts")
+		}
+		for _, id := range plan.IDs {
+			if _, ok := ByID(id); !ok {
+				panic("unknown prompt " + id)
+			}
+		}
+	}
 }
 
 func Daily(day string) []Prompt {
-	copyOf := append([]Prompt(nil), catalog...)
-	source := rand.New(rand.NewSource(int64(seed(day))))
-	source.Shuffle(len(copyOf), func(i, j int) {
-		copyOf[i], copyOf[j] = copyOf[j], copyOf[i]
-	})
-	if len(copyOf) > Rounds {
-		copyOf = copyOf[:Rounds]
+	plan := plans[indexFor(day)]
+	out := make([]Prompt, 0, len(plan.IDs))
+	for _, id := range plan.IDs {
+		prompt, ok := ByID(id)
+		if !ok {
+			continue
+		}
+		out = append(out, prompt)
 	}
-	return copyOf
+	return out
+}
+
+func Title(day string) string {
+	return plans[indexFor(day)].Title
+}
+
+// Archive lists the thirty days ending on today, newest first.
+func Archive(today string) []DayCard {
+	start, err := time.Parse("2006-01-02", today)
+	if err != nil {
+		start = time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	}
+	out := make([]DayCard, 30)
+	for i := 0; i < 30; i++ {
+		date := start.AddDate(0, 0, -i).Format("2006-01-02")
+		out[i] = DayCard{Date: date, Title: Title(date), Today: i == 0}
+	}
+	return out
+}
+
+// Playable reports whether day is today or one of the previous 29 days.
+func Playable(today, day string) bool {
+	a, errA := time.Parse("2006-01-02", today)
+	b, errB := time.Parse("2006-01-02", day)
+	if errA != nil || errB != nil {
+		return false
+	}
+	delta := int(a.Sub(b).Hours() / 24)
+	return delta >= 0 && delta < 30
+}
+
+func indexFor(day string) int {
+	t, err := time.Parse("2006-01-02", day)
+	if err != nil {
+		return 0
+	}
+	epoch := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	n := int(t.Sub(epoch).Hours() / 24)
+	if n < 0 {
+		n = -n
+	}
+	return n % len(plans)
 }
 
 func ByID(id string) (Prompt, bool) {
@@ -194,12 +267,6 @@ func editDistance(left, right string) int {
 		}
 	}
 	return row[len(rr)]
-}
-
-func seed(day string) uint64 {
-	h := fnv.New64a()
-	_, _ = h.Write([]byte(day))
-	return h.Sum64()
 }
 
 func abs(n int) int {
