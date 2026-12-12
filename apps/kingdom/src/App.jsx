@@ -91,7 +91,7 @@ function Castle({ index, value, soldiers, locked, canAdd, outcome, onChange }) {
   return (
     <article className={`castle ${outcome}`}>
       <p className="worth">+{value}</p>
-      <div className="tower" style={{ height }}>
+      <div className="tower" style={{ "--tower-h": `${height}px` }}>
         <span className="flag" style={{ background: flagColor(index) }} />
         <span className="battlement" />
         <span className="door" />

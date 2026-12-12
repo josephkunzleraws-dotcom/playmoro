@@ -2,13 +2,19 @@
   color: #f4f1ea;
   background: #141820;
   font-family: Manrope, "Avenir Next", sans-serif;
+  --tower-scale: 1;
 }
 
 * { box-sizing: border-box; }
 
+html {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
+  overflow-x: clip;
   background:
     radial-gradient(900px 280px at 50% -40px, rgba(240, 193, 74, 0.16), transparent 55%),
     linear-gradient(#1c2430, #141820 280px);
@@ -29,14 +35,16 @@ header {
 
 .mark {
   margin: 0;
-  font-size: 32px;
+  font-size: clamp(26px, 7vw, 32px);
   font-weight: 700;
   letter-spacing: -0.05em;
 }
 
 .facts {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 10px 14px;
   color: #b7b1a6;
   font-size: 14px;
 }
@@ -49,12 +57,13 @@ header {
 
 .ridge {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
   align-items: end;
   margin-top: 18px;
   padding: 22px 12px 16px;
   border-radius: 22px;
+  overflow: hidden;
   background:
     linear-gradient(#243044, #243044) 0 0 / 100% 62% no-repeat,
     linear-gradient(#3d6b3a, #2d5228);
@@ -64,18 +73,24 @@ header {
 .castle {
   display: grid;
   justify-items: center;
+  align-content: end;
   gap: 8px;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
 }
 
 .worth {
   margin: 0;
   font-weight: 700;
   color: #f0c14a;
+  font-size: 15px;
 }
 
 .tower {
   width: min(100%, 78px);
   position: relative;
+  height: calc(var(--tower-h, 100px) * var(--tower-scale));
   background: linear-gradient(#c8b79a, #8d7356);
   border: 3px solid #5c4632;
   border-bottom: 0;
@@ -85,9 +100,9 @@ header {
 .flag {
   position: absolute;
   top: 8px;
-  right: -14px;
-  width: 16px;
-  height: 10px;
+  right: 4px;
+  width: 14px;
+  height: 9px;
 }
 
 .flag::before {
@@ -96,7 +111,7 @@ header {
   left: -3px;
   top: -8px;
   width: 3px;
-  height: 28px;
+  height: 24px;
   background: #efe6d4;
 }
 
@@ -126,11 +141,14 @@ header {
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
 }
 
 .stepper {
   display: flex;
   gap: 6px;
+  width: 100%;
+  justify-content: center;
 }
 
 .stepper button,
@@ -143,7 +161,9 @@ header {
 }
 
 .stepper button {
-  width: 36px;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 36px;
   height: 36px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.12);
@@ -161,6 +181,7 @@ header {
 
 .actions, .results > button {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 16px;
 }
@@ -190,17 +211,21 @@ header {
 
 .rate {
   margin: 0;
-  font-size: 64px;
+  font-size: clamp(40px, 14vw, 64px);
   font-weight: 700;
   letter-spacing: -0.06em;
   line-height: 0.9;
+  overflow-wrap: anywhere;
 }
 
-.rate-label, .rank { color: #b7b1a6; }
+.rate-label, .rank {
+  color: #b7b1a6;
+  overflow-wrap: anywhere;
+}
 
 .tally {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin: 18px 0;
 }
@@ -209,10 +234,16 @@ header {
   padding: 12px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.04);
+  min-width: 0;
 }
 
 .tally dt { color: #b7b1a6; font-size: 13px; }
-.tally dd { margin: 4px 0 0; font-size: 22px; font-weight: 700; }
+.tally dd {
+  margin: 4px 0 0;
+  font-size: clamp(16px, 5vw, 22px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
 
 .results h2 {
   margin: 22px 0 8px;
@@ -225,7 +256,7 @@ header {
 
 .bars {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
   height: 84px;
   align-items: end;
@@ -238,6 +269,7 @@ header {
   align-items: center;
   height: 100%;
   gap: 4px;
+  min-width: 0;
 }
 
 .bars i {
@@ -251,10 +283,115 @@ header {
 .bars b { font-size: 12px; font-weight: 700; }
 
 @media (max-width: 720px) {
-  .ridge { gap: 6px; padding: 16px 6px 12px; }
-  .tower { width: 100%; }
-  .flag { right: -8px; }
-  .count { font-size: 16px; }
-  .rate { font-size: 48px; }
-  .stepper button { width: 32px; height: 32px; }
+  main {
+    width: calc(100% - 16px);
+    padding: 18px 0 48px;
+  }
+
+  header {
+    align-items: start;
+    gap: 8px;
+  }
+
+  .facts {
+    font-size: 13px;
+    gap: 6px 10px;
+  }
+
+  .lede {
+    font-size: 14px;
+    margin: 12px 0 0;
+  }
+
+  .ridge {
+    gap: 4px;
+    padding: 18px 4px 10px;
+    border-radius: 16px;
+  }
+
+  .castle { gap: 6px; }
+
+  .worth { font-size: 12px; }
+
+  .tower {
+    width: 100%;
+    max-width: none;
+    border-width: 2px;
+  }
+
+  .flag {
+    top: 6px;
+    right: 2px;
+    width: 10px;
+    height: 7px;
+  }
+
+  .flag::before {
+    height: 18px;
+  }
+
+  .battlement {
+    top: -8px;
+    height: 8px;
+  }
+
+  .door {
+    width: 10px;
+    height: 14px;
+  }
+
+  .count { font-size: 15px; }
+
+  .stepper {
+    flex-direction: column;
+    gap: 4px;
+    max-width: 48px;
+  }
+
+  .stepper button {
+    width: 100%;
+    max-width: none;
+    height: 40px;
+    border-radius: 8px;
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .actions {
+    margin-top: 14px;
+  }
+
+  .primary, .ghost, .results > button {
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+
+  .tally {
+    gap: 6px;
+  }
+
+  .tally div { padding: 10px 8px; }
+
+  .tally dt { font-size: 11px; }
+
+  .bars {
+    gap: 4px;
+    height: 72px;
+  }
+
+  .bars b { font-size: 11px; }
+}
+
+@media (max-width: 380px) {
+  :root { --tower-scale: 0.72; }
+
+  .ridge { gap: 2px; padding: 14px 2px 8px; }
+
+  .worth { font-size: 11px; }
+
+  .count { font-size: 13px; }
+
+  .stepper { max-width: 42px; }
+
+  .stepper button { height: 36px; font-size: 16px; }
 }
