@@ -8,16 +8,20 @@ This repo is the monorepo. The games are moved here as they already run. The sha
 
 | App | Today | Intended host |
 | --- | --- | --- |
-| [apps/overlap](apps/overlap) | Go server and Vite UI, its own SQLite file | `overlap.playmoro.io` |
-| [apps/letter-duel](apps/letter-duel) | Go server and embedded page, its own SQLite file | `letter-duel.playmoro.io` |
-| [apps/shadow](apps/shadow) | Go server and embedded page. A daily block reconstruction | `shadow.playmoro.io` |
+| [apps/overlap](apps/overlap) | Served with Shadow from one container. SQLite on that container | `overlap.playmoro.io` |
+| [apps/shadow](apps/shadow) | Served with Overlap from one container | `shadow.playmoro.io` |
+| [apps/kingdom](apps/kingdom) | Daily five-castle siege, served from the same container | `kingdom.playmoro.io` |
+| [apps/letter-duel](apps/letter-duel) | Kept in the repo, not deployed | |
+| [apps/playmoro](apps/playmoro) | The one server. Routes each subdomain to its game | |
+| [apps/home](apps/home) | Static page on CloudFront | `playmoro.io` |
 
 Run a game from its own directory. Nothing at the repo root starts them.
 
 ```bash
 cd apps/overlap && npm install && npm run build && go run ./cmd/overlap
-cd apps/letter-duel && go run ./cmd/letterduel
 cd apps/shadow && go run ./cmd/shadow
+cd apps/kingdom && npm install && npm run dev
+cd apps/letter-duel && go run ./cmd/letterduel
 ```
 
 ## Layout
